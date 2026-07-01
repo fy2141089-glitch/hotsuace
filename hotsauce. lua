@@ -1,0 +1,21 @@
+-- Server Script (for your own game)
+local CollectionRadius = 10
+
+game:GetService("RunService").Heartbeat:Connect(function()
+	for _, player in ipairs(game.Players:GetPlayers()) do
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+
+		if root then
+			for _, pepper in ipairs(workspace.Peppers:GetChildren()) do
+				if pepper:IsA("BasePart") then
+					local distance = (root.Position - pepper.Position).Magnitude
+					if distance <= CollectionRadius then
+						pepper:Destroy()
+						-- Give the player peppers/currency here
+					end
+				end
+			end
+		end
+	end
+end)
